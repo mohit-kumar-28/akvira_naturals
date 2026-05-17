@@ -1,0 +1,688 @@
+/* =========================================
+ANIMATIONS.CSS
+AKVIRA NATURALS
+========================================= */
+
+/* =========================================
+CURSOR GLOW
+========================================= */
+
+.cursor-glow{
+
+  position:fixed;
+
+  width:420px;
+  height:420px;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(
+    circle,
+    rgba(212,175,55,.10),
+    rgba(47,122,85,.08),
+    transparent 72%
+  );
+
+  pointer-events:none;
+
+  z-index:0;
+
+  transform:translate(-50%,-50%);
+
+  mix-blend-mode:screen;
+
+  transition:
+  transform .08s linear,
+  opacity .4s ease;
+
+}
+
+/* =========================================
+BACKGROUND NOISE
+========================================= */
+
+.bg-noise{
+
+  position:fixed;
+
+  inset:0;
+
+  pointer-events:none;
+
+  opacity:.03;
+
+  z-index:1;
+
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  mix-blend-mode:soft-light;
+
+}
+
+/* =========================================
+REVEAL ANIMATION
+========================================= */
+
+.reveal{
+
+  opacity:0;
+
+  transform:
+  translate3d(0, 36px, 0);
+
+  filter:blur(10px);
+
+  transition:
+  opacity 1.25s cubic-bezier(.22,1,.36,1),
+  transform 1.25s cubic-bezier(.22,1,.36,1),
+  filter 1.1s cubic-bezier(.22,1,.36,1);
+
+  transition-delay:var(--reveal-delay, 0ms);
+
+  will-change:opacity, transform, filter;
+
+}
+
+.reveal.active{
+
+  opacity:1;
+
+  transform:
+  translate3d(0, 0, 0);
+
+  filter:blur(0);
+
+  will-change:auto;
+
+}
+
+/* =========================================
+FLOATING SPICE ORBS
+========================================= */
+
+.spice-orbs{
+
+  position:absolute;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:1;
+
+  will-change:transform;
+
+}
+
+.orb{
+
+  position:absolute;
+
+  border-radius:50%;
+
+  filter:blur(80px);
+
+  opacity:.15;
+
+  animation:
+  floatOrb 14s cubic-bezier(.45,.05,.25,1) infinite;
+
+}
+
+.orb-red{
+
+  width:300px;
+  height:300px;
+
+  background:#D63A15;
+
+  left:-5%;
+  bottom:10%;
+
+  animation-delay:0s;
+
+}
+
+.orb-green{
+
+  width:260px;
+  height:260px;
+
+  background:#2F7A55;
+
+  right:5%;
+  top:20%;
+
+  animation-delay:-3s;
+
+}
+
+.orb-amber{
+
+  width:220px;
+  height:220px;
+
+  background:#C47A12;
+
+  right:25%;
+  bottom:-5%;
+
+  animation-delay:-6s;
+
+}
+
+@keyframes floatOrb{
+
+  0%,100%{
+
+    transform:
+    translate3d(0, 0, 0)
+    scale(1);
+
+  }
+
+  33%{
+
+    transform:
+    translate3d(0, -20px, 0)
+    scale(1.04);
+
+  }
+
+  66%{
+
+    transform:
+    translate3d(0, -8px, 0)
+    scale(1.02);
+
+  }
+
+}
+
+/* =========================================
+HERO PRODUCT FLOAT
+========================================= */
+
+.hero-product{
+
+  animation:
+  heroFloat 7.5s cubic-bezier(.45,.05,.55,.95) infinite;
+
+}
+
+@keyframes heroFloat{
+
+  0%,100%{
+
+    transform:
+    translate3d(0, 0, 0);
+
+  }
+
+  50%{
+
+    transform:
+    translate3d(0, -16px, 0);
+
+  }
+
+}
+
+/* =========================================
+BUTTON HOVER EFFECT
+========================================= */
+
+.btn-primary,
+.btn-ghost,
+.product-buy,
+.nav-cta{
+
+  position:relative;
+
+  overflow:hidden;
+
+  transition:
+  transform .5s cubic-bezier(.34,1.25,.64,1),
+  box-shadow .45s cubic-bezier(.22,1,.36,1),
+  background .4s ease,
+  border-color .35s ease,
+  color .35s ease;
+
+}
+
+.btn-primary:hover,
+.product-buy:hover,
+.nav-cta:hover{
+
+  transform:
+  translateY(-4px);
+
+  box-shadow:
+  0 15px 40px rgba(212,175,55,.25);
+
+}
+
+.btn-ghost:hover{
+
+  border-color:var(--gold);
+
+  color:var(--gold);
+
+  transform:
+  translateY(-4px);
+
+}
+
+/* =========================================
+BUTTON SHINE EFFECT
+========================================= */
+
+.btn-primary::before,
+.product-buy::before,
+.nav-cta::before{
+
+  content:'';
+
+  position:absolute;
+
+  top:0;
+  left:-120%;
+
+  width:80%;
+  height:100%;
+
+  background:
+  linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.25),
+    transparent
+  );
+
+  transform:
+  skewX(-20deg);
+
+}
+
+.btn-primary:hover::before,
+.product-buy:hover::before,
+.nav-cta:hover::before{
+
+  animation:
+  shine .8s ease forwards;
+
+}
+
+@keyframes shine{
+
+  to{
+    left:140%;
+  }
+
+}
+
+/* =========================================
+RIPPLE EFFECT
+========================================= */
+
+.ripple{
+
+  position:absolute;
+
+  width:10px;
+  height:10px;
+
+  background:
+  rgba(255,255,255,.45);
+
+  border-radius:50%;
+
+  transform:
+  translate(-50%,-50%);
+
+  animation:
+  rippleAnim .6s linear;
+
+}
+
+@keyframes rippleAnim{
+
+  from{
+
+    width:0;
+    height:0;
+
+    opacity:.8;
+
+  }
+
+  to{
+
+    width:500px;
+    height:500px;
+
+    opacity:0;
+
+  }
+
+}
+
+/* =========================================
+PRODUCT CARD ANIMATION
+========================================= */
+
+.product-card{
+
+  transition:
+  transform .75s cubic-bezier(.22,1,.36,1),
+  border-color .5s ease,
+  box-shadow .55s cubic-bezier(.22,1,.36,1);
+
+}
+
+.product-card:hover{
+
+  border-color:
+  rgba(212,175,55,.18);
+
+  box-shadow:
+  0 36px 90px rgba(0,0,0,.4);
+
+  transform:
+  translate3d(0, -6px, 0);
+
+}
+
+.product-image{
+
+  transition:
+  transform 1.05s cubic-bezier(.22,1,.36,1),
+  filter .85s cubic-bezier(.22,1,.36,1);
+
+}
+
+.product-card:hover .product-image{
+
+  transform:
+  scale(1.06)
+  rotate(-2deg);
+
+  filter:
+  drop-shadow(0 35px 60px rgba(0,0,0,.5));
+
+}
+
+/* =========================================
+PRODUCT GLOW
+========================================= */
+
+.product-glow{
+
+  position:absolute;
+
+  width:220px;
+  height:220px;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(
+    circle,
+    rgba(212,175,55,.15),
+    transparent 70%
+  );
+
+  filter:blur(60px);
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:
+  opacity .5s ease;
+
+}
+
+.product-card:hover .product-glow{
+
+  opacity:1;
+
+}
+
+.product-glow.green{
+
+  background:
+  radial-gradient(
+    circle,
+    rgba(47,122,85,.18),
+    transparent 70%
+  );
+
+}
+
+.product-glow.amber{
+
+  background:
+  radial-gradient(
+    circle,
+    rgba(196,122,18,.18),
+    transparent 70%
+  );
+
+}
+
+/* =========================================
+SCROLL PROGRESS BAR
+========================================= */
+
+.scroll-progress{
+
+  position:fixed;
+
+  top:0;
+  left:0;
+
+  width:0%;
+
+  height:3px;
+
+  z-index:99999;
+
+  background:
+  linear-gradient(
+  90deg,
+  var(--gold),
+  var(--gold-light)
+  );
+
+  box-shadow:
+  0 0 24px rgba(212,175,55,.55);
+
+  transform-origin:left center;
+
+  will-change:width;
+
+  transition:opacity .35s ease;
+
+}
+
+/* =========================================
+QUOTE FLOAT
+========================================= */
+
+.quote-text{
+
+  animation:
+  quoteFloat 6.5s cubic-bezier(.45,.05,.55,.95) infinite;
+
+}
+
+@keyframes quoteFloat{
+
+  0%,100%{
+
+    transform:
+    translate3d(0, 0, 0);
+
+  }
+
+  50%{
+
+    transform:
+    translate3d(0, -8px, 0);
+
+  }
+
+}
+
+/* =========================================
+LOADING FADE
+========================================= */
+
+body{
+
+  opacity:0;
+
+  transition:
+  opacity 1.15s cubic-bezier(.22,1,.36,1);
+
+}
+
+body.loaded{
+
+  opacity:1;
+
+}
+
+/* =========================================
+TEXT GLOW HOVER
+========================================= */
+
+.hero-title:hover,
+.section-title:hover{
+
+  text-shadow:
+  0 0 30px rgba(212,175,55,.15);
+
+}
+
+/* =========================================
+FEATURE CARD HOVER
+========================================= */
+
+.feature-item{
+
+  transition:
+  transform .55s cubic-bezier(.22,1,.36,1),
+  background .5s ease,
+  border-color .5s ease,
+  box-shadow .5s ease;
+
+}
+
+.feature-item:hover{
+
+  transform:
+  translate3d(0, -12px, 0);
+
+  background:
+  rgba(255,255,255,.04);
+
+  border-color:
+  rgba(212,175,55,.14);
+
+  box-shadow:
+  0 20px 50px rgba(0,0,0,.28);
+
+}
+
+/* =========================================
+FOOTER BACKGROUND ANIMATION
+========================================= */
+
+.footer-bg-text{
+
+  animation:
+  footerMove 12s ease-in-out infinite;
+
+}
+
+@keyframes footerMove{
+
+  0%,100%{
+
+    transform:
+    translate3d(0, 0, 0);
+
+  }
+
+  50%{
+
+    transform:
+    translate3d(0, -12px, 0);
+
+  }
+
+}
+
+/* =========================================
+TRUST BAR SHIMMER (background layer in style.css)
+========================================= */
+
+@keyframes trustShimmer{
+
+  0%,100%{
+
+    background-position:120% 0;
+
+  }
+
+  50%{
+
+    background-position:-20% 0;
+
+  }
+
+}
+
+/* =========================================
+REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  .reveal{
+
+    filter:none !important;
+    transform:none !important;
+    transition-duration:.35s;
+    will-change:auto;
+
+  }
+
+  .cursor-glow{
+    display:none !important;
+  }
+
+  .orb,
+  .hero-product,
+  .quote-text,
+  .footer-bg-text{
+
+    animation:none !important;
+
+  }
+
+  .trust-bar::before{
+    animation:none !important;
+    opacity:0;
+  }
+
+}

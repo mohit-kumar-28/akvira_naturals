@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart · Akvira Naturals</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/images/chakki-removebg-preview.png" type="image/jpeg">
+</head>
+
+<body>
+<div class="page-loader">
+  <div class="loader-logo">AKVIRA</div>
+</div>
+
+<div class="cursor-glow"></div>
+<div class="bg-noise"></div>
+
+<nav>
+<div class="container nav-inner">
+
+<a href="index.html" class="nav-logo">
+  <div class="logo-main">
+    AKVIRA <span>NATURALS</span>
+  </div>
+
+  <div class="logo-sub">
+    STONE GROUND SPICES
+  </div>
+</a>
+
+<ul class="nav-links">
+
+<li><a href="products.html">Products</a></li>
+<li><a href="index.html#story">Story</a></li>
+<li><a href="index.html#features">Features</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+
+</ul>
+
+<div class="nav-actions">
+
+<a href="cart.html" class="nav-cart" aria-label="Shopping cart">
+<svg class="nav-cart-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<path stroke-linecap="round" stroke-linejoin="round" d="M9 3v1.5M15 3v1.5M5.25 7.5h13.5l-1.2 12.1a1.5 1.5 0 01-1.5 1.4H8.05a1.5 1.5 0 01-1.5-1.4L5.25 7.5zM9.75 11.25h.008v.008H9.75V11.25zm4.5 0h.008v.008h-.008V11.25z"/>
+</svg>
+<span class="nav-cart-count" data-cart-count></span>
+</a>
+
+<button type="button" class="nav-cta" data-cart-clear>Clear Cart</button>
+
+</div>
+
+</div>
+</nav>
+
+<section class="cart-page" data-cart-page>
+<div class="container">
+
+<div class="cart-page-head">
+<div>
+<h1 class="cart-page-title">Your cart</h1>
+<p class="cart-page-note">Review items below. Totals update automatically.</p>
+</div>
+</div>
+
+<div class="cart-layout">
+
+<div class="cart-main">
+
+<div class="cart-empty" data-cart-empty hidden>
+<h2 class="cart-empty-title">Your cart is empty</h2>
+<p class="cart-empty-text">Add stone-ground spices from the collection — aroma and flavour are a click away.</p>
+<a href="products.html" class="btn-primary">Browse products</a>
+</div>
+
+<div class="cart-list" data-cart-lines hidden></div>
+
+</div>
+
+<aside class="cart-summary" aria-label="Order summary">
+<h2 class="cart-summary-title">Summary</h2>
+<div class="cart-summary-row">
+<span>Subtotal</span>
+<strong data-cart-subtotal>₹0</strong>
+</div>
+<div class="cart-summary-row">
+<span>Shipping</span>
+<strong data-cart-shipping>₹0</strong>
+</div>
+<div class="cart-summary-row">
+<span>Discount</span>
+<strong data-cart-discount>₹49</strong>
+</div>
+<div class="cart-summary-row cart-summary-total">
+<span>Total</span>
+<strong data-cart-total>₹0</strong>
+</div>
+<button type="button" class="btn-primary" data-cart-checkout disabled>Buy Now</button>
+<p class="cart-summary-footnote">
+</p>
+</aside>
+
+</div>
+
+</div>
+</section>
+
+<footer id="contact">
+<div class="footer-bg-text" aria-hidden="true">AKVIRA</div>
+<div class="container footer-content">
+<div class="footer-brand">AKVIRA</div>
+<p class="footer-about">Stone ground spices crafted with authenticity, purity, and Indian tradition.</p>
+<p class="footer-contact">
+  <a href="mailto:akviranaturals@gmail.com">akviranaturals@gmail.com</a><br>
+  <a href="tel:+918005993858">+91 8005993858</a>
+</p>
+</div>
+</footer>
+
+<script src="js/cart-store.js"></script>
+<script src="js/cart-ui.js"></script>
+<script src="js/cart-page.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cursor.js"></script>
+</body>
+</html>
