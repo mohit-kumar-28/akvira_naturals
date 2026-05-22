@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/responsive.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/images/chakki-removebg-preview.png" type="image/jpeg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 </head>
 
 <body>
@@ -121,11 +122,51 @@
 </p>
 </div>
 </footer>
+<div class="checkout-popup" id="checkoutPopup">
 
+  <div class="checkout-box">
+
+    <h2>Delivery Details</h2>
+
+    <input
+      type="text"
+      id="customerName"
+      placeholder="Your Name"
+    >
+
+    <input
+      type="tel"
+      id="customerPhone"
+      placeholder="Phone Number"
+    >
+
+    <textarea
+      id="customerAddress"
+      placeholder="Delivery Address"
+    ></textarea>
+
+    <div id="map"></div>
+
+    <button
+        type="button"
+        id="chooseLocationBtn"
+        class="map-btn"
+        >
+        Confirm Location
+        </button>
+
+    <button id="confirmCheckout">
+      Continue to WhatsApp
+    </button>
+
+  </div>
+
+</div>
 <script src="js/cart-store.js"></script>
 <script src="js/cart-ui.js"></script>
 <script src="js/cart-page.js"></script>
 <script src="js/main.js"></script>
 <script src="js/cursor.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </body>
 </html>

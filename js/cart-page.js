@@ -201,74 +201,162 @@
     render
   );
 
-  if (checkoutBtn) {
+const popup =
+  document.getElementById('checkoutPopup');
+  let map;
+let marker;
+let selectedLocation = '';
 
-    checkoutBtn.addEventListener(
-      'click',
-      () => {
+if (popup) {
 
-        const lines =
-          window.AkviraCart.linesWithProducts();
+  checkoutBtn.addEventListener('click', () => {
 
-        let message =
-          `🛒 *NEW ORDER - AKVIRA NATURALS*%0A%0A`;
+    popup.classList.add('active');
 
-        let total = 0;
+    setTimeout(() => {
 
-        lines.forEach((line) => {
+      if (!map) {
 
-          const { product, qty } = line;
+        map = L.map('map')
+          .setView([23.3441, 85.3096], 13);
 
-          const itemTotal =
-            product.price * qty;
+        L.tileLayer(
+          'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+          {
+            attribution:'© OpenStreetMap'
+          }
+        ).addTo(map);
 
-          total += itemTotal;
+        marker = L.marker(
+          [23.3441, 85.3096],
+          {
+            draggable:true
+          }
+        ).addTo(map);
 
-          message +=
-            `📦 *${product.name}*%0A` +
-            `Variant: ${product.weight}%0A` +
-            `Qty: ${qty}%0A` +
-            `Price: ₹${itemTotal}%0A%0A`;
+        marker.on('dragend', () => {
+
+          const pos =
+            marker.getLatLng();
+
+          selectedLocation =
+            `https://maps.google.com/?q=${pos.lat},${pos.lng}`;
+
+          document.getElementById(
+            'customerAddress'
+          ).value = selectedLocation;
 
         });
 
-        message +=
-          `🚚 Shipping: ₹49%0A`;
-
-        message +=
-          `💸 Discount: -₹49%0A`;
-
-        message +=
-          `💰 *Grand Total: ₹${total}*`;
-
-        const whatsappURL =
-          `https://wa.me/918005993858?text=${message}`;
-
-        window.open(
-          whatsappURL,
-          '_blank'
-        );
-
       }
+
+    }, 300);
+
+  });
+
+}
+const confirmBtn =
+  document.getElementById('confirmCheckout');
+
+if (checkoutBtn) {
+
+  checkoutBtn.addEventListener('click', () => {
+
+    popup.classList.add('active');
+
+  });
+
+}
+
+if (confirmBtn) {
+
+  confirmBtn.addEventListener('click', () => {
+
+    const name =
+      document.getElementById('customerName').value;
+
+    const phone =
+      document.getElementById('customerPhone').value;
+
+    const address =
+      document.getElementById('customerAddress').value;
+      if (!name || !phone || !address) {
+
+  alert(
+    'Please fill all delivery details'
+  );
+
+  return;
+
+}
+
+    const lines =
+      window.AkviraCart.linesWithProducts();
+
+    let message =
+      `🛒 *NEW ORDER - AKVIRA NATURALS*%0A%0A`;
+
+    message +=
+      `👤 Name: ${name}%0A`;
+
+    message +=
+      `📞 Phone: ${phone}%0A`;
+
+    message +=
+      `📍 Address: ${address}%0A%0A`;
+
+    let total = 0;
+
+    lines.forEach((line) => {
+
+      const { product, qty } = line;
+
+      const itemTotal =
+        product.price * qty;
+
+      total += itemTotal;
+
+      message +=
+        `📦 *${product.name}*%0A` +
+        `Variant: ${product.weight}%0A` +
+        `Qty: ${qty}%0A` +
+        `Price: ₹${itemTotal}%0A%0A`;
+
+    });
+
+    message +=
+      `💰 *Grand Total: ₹${total}*`;
+
+    const whatsappURL =
+      `https://wa.me/918005993858?text=${message}`;
+
+    window.open(whatsappURL, '_blank');
+
+setTimeout(() => {
+
+  window.AkviraCart.setCart([]);
+
+  render();
+
+  popup.classList.remove('active');
+
+}, 500);
+
+  });
+
+}
+if (clearBtn) {
+
+  clearBtn.addEventListener('click', () => {
+
+    localStorage.removeItem(
+      'akvira-cart-v1'
     );
 
-  }
+    window.location.reload();
 
-  if (clearBtn) {
+  });
 
-    clearBtn.addEventListener(
-      'click',
-      () => {
-
-        localStorage.removeItem(
-          'akvira-cart-v1'
-        );
-
-        window.location.reload();
-
-      }
-    );
-
-  }
+}
 
 })();
